@@ -16,12 +16,14 @@
 * Verschlüsselter Zugriff von überall - quasi GradeMan als eigene Cloud-Anwendung (oder: per ad-Hoc-wLan im Klassenraum - vom Laptop auf's Handy, was ich immer zum Hausaufgaben kontrollieren nutze):
 * Mit einem Proxy-Webserver - in meinem Fall nginx - lässt sich GradeMan einfach freigeben. Mit allen Optionen die der Webserver bietet, wie Verschlüsselung, Zugriffskontrolle etc.
     meine Config für nginx:
-`            location / {`
+```
+            location / {`
                     `#rewrite ^/grademan(/.*)$  break;`
                     `auth_basic              "n1";`
                     `auth_basic_user_file    n1.passwd;`
                     `proxy_pass              localhost;`
-            `}`
+            `}
+```
 
 * Dann kannst du auch per vpn mit dem Smartphone in dein heimisches Netz und so mobil GradeMan nutzen.
 * Du kannst HTML? Dann kannst du deine eigene Skin anpassen, die Dateien: "views/base.tpl" und "views/static/main.css".
